@@ -1,0 +1,116 @@
+{
+  "appName": "Horizon West map (example)",
+  "shortName": "Horizon West",
+  "areaName": "Horizon West, FL",
+  "areaDescription": "around Horizon West in unincorporated Orange County, Florida",
+  "tagline": "What’s being built near you",
+  "description": "Every business, neighborhood and road project from first filing to opening day, on one 3D map.",
+  "siteUrl": "",
+  "timezone": "America/New_York",
+  "units": "imperial",
+  "map": {
+    "center": [
+      -81.6294,
+      28.4744
+    ],
+    "zoom": 14.6,
+    "pitch": 54,
+    "bearing": -22,
+    "bounds": [
+      [
+        -81.7,
+        28.345
+      ],
+      [
+        -81.52,
+        28.525
+      ]
+    ],
+    "maxBounds": [
+      [
+        -81.95,
+        28.18
+      ],
+      [
+        -81.28,
+        28.72
+      ]
+    ]
+  },
+  "boundary": "geo/boundary.geojson",
+  "boundaryCredit": "The Horizon West outline is approximate, from Orange County GIS.",
+  "areas": [
+    {
+      "id": "north",
+      "name": "Town Center · north",
+      "short": "North",
+      "center": [
+        -81.6285,
+        28.4752
+      ]
+    },
+    {
+      "id": "west",
+      "name": "West villages",
+      "short": "West",
+      "center": [
+        -81.641,
+        28.459
+      ]
+    },
+    {
+      "id": "south",
+      "name": "South villages",
+      "short": "South",
+      "center": [
+        -81.632,
+        28.402
+      ]
+    }
+  ],
+  "timeline": {
+    "start": 2026,
+    "end": 2030
+  },
+  "updates": "The project file is updated on a schedule from public county filings, water-district permits and local news.",
+  "sourceSteps": [
+    "Property appraiser large-parcel sales, often months or years before a plan.",
+    "Water-management district stormwater permits. Almost every site needs one, often before the county hearing.",
+    "County public notices: rezonings, land-use changes and development review.",
+    "Development review committee and county commission agendas, for site plans and hearings.",
+    "Local news, business announcements and builder websites for prices."
+  ],
+  "sources": [
+    {
+      "label": "Orange County Property Appraiser parcel search",
+      "url": "https://ocpaweb.ocpafl.org/parcelsearch"
+    },
+    {
+      "label": "SFWMD ePermitting",
+      "url": "https://my.sfwmd.gov/ePermitting/"
+    },
+    {
+      "label": "Orange County commission calendar",
+      "url": "https://occompt.legistar.com/Calendar.aspx"
+    }
+  ],
+  "alerts": {
+    "label": "Orange County Atlas address alerts",
+    "url": "https://netapps.ocfl.net/Atlas/SignUp.aspx"
+  },
+  "share": {
+    "title": "What’s being built near you",
+    "text": "Everything being built around Horizon West, on one map."
+  },
+  "og": {
+    "title": "What’s being built near you",
+    "description": "Every business, neighborhood and road project from first filing to opening day, on one 3D map.",
+    "image": "og-image.jpg",
+    "imageAlt": "A 3D satellite map with pins for new businesses and a panel of what’s new"
+  },
+  "madeBy": {
+    "label": "Neighborhood Development Map template",
+    "url": "https://github.com/tpcasco/neighborhood-development-map"
+  },
+  "templateUrl": "https://github.com/tpcasco/neighborhood-development-map"
+}

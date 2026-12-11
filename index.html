@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#06101c" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="%SHORT_NAME%" />
+    <meta name="description" content="%DESCRIPTION%" />
+    <title>%APP_NAME%</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="%APP_NAME%" />
+    <meta property="og:title" content="%OG_TITLE%" />
+    <meta property="og:description" content="%OG_DESCRIPTION%" />
+    <meta property="og:url" content="%SITE_URL%" />
+    <meta property="og:image" content="%OG_IMAGE%" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="%OG_IMAGE_ALT%" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="%OG_TITLE%" />
+    <meta name="twitter:description" content="%OG_DESCRIPTION%" />
+    <meta name="twitter:image" content="%OG_IMAGE%" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" type="image/png" sizes="192x192" />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <div id="map" class="map" role="application" aria-label="3D map of %AREA_NAME%"></div>
+      <div id="markers" class="markers"></div>
+      <div class="reticle" id="reticle" hidden aria-hidden="true"><i></i><span>Where you’re looking</span></div>
+      <header class="top" id="top">
+        <div class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="search-ico">
+            <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M16 16l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <input
+            id="q"
+            type="search"
+            enterkeyhint="search"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            placeholder="Search a place, builder or street"
+            aria-label="Search projects"
+          />
+          <button type="button" id="clear-q" data-act="clear-q" hidden aria-label="Clear search">×</button>
+        </div>
+        <button type="button" class="iconbtn menu-btn" id="menu-btn" data-act="menu" aria-label="Map options" aria-haspopup="menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" /></svg>
+        </button>
+        <nav class="chiprail" id="chips" aria-label="Quick views"></nav>
+      </header>
+      <div class="menu" id="menu" role="menu" aria-label="Map options" hidden></div>
+      <div class="ov-wrap" id="ov-wrap" data-open="0">
+        <div class="ov-card" id="ov-card">
+          <canvas id="ov" width="192" height="240" aria-label="Overview of %AREA_NAME%"></canvas>
+          <button type="button" class="ov-x" data-act="overview" aria-label="Hide the overview map">×</button>
+          <button type="button" class="compass" id="compass" data-act="north" aria-label="Reset north"><span id="compass-arrow">N</span></button>
+        </div>
+      </div>
+      <div class="fabs" id="fabs">
+        <button type="button" class="fab north" id="north" data-act="north" hidden aria-label="Point the map north">N</button>
+        <button type="button" class="fab" id="fs-btn" data-act="fullscreen" aria-label="Full-screen map">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <button type="button" class="fab" id="locate" data-act="me" aria-label="Show where I am">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 .01 0M12 2v3M12 19v3M2 12h3M19 12h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        </button>
+      </div>
+      <button type="button" class="exitfs" id="exitfs" data-act="fullscreen" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        Exit full screen
+      </button>
+      <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+      <section class="timebox" id="timebox" hidden aria-label="Timeline"></section>
+      <section class="sheet" id="sheet" data-snap="peek" aria-label="Projects">
+        <div class="grab" id="grab" role="button" tabindex="0" aria-label="Expand or collapse the panel"><div class="handle"></div></div>
+        <div class="sheet-scroll" id="sheet-scroll"></div>
+      </section>
+      <div class="loader" id="loader">
+        <div class="loader-ring" aria-hidden="true"></div>
+        <div class="loader-title">%SHORT_NAME%</div>
+        <div class="loader-sub">%TAGLINE%</div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

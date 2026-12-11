@@ -1,0 +1,21 @@
+{
+  "name": "neighborhood-development-map",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/validate.mjs && tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort"
+  },
+  "dependencies": {
+    "maplibre-gl": "6.21.0"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vite": "6.4.1"
+  },
+  "description": "A plug-and-play 3D map of everything being built near you. Edit area.config.json and public/data/projects.json.",
+  "license": "MIT"
+}
